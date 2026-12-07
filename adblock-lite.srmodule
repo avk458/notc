@@ -1,5 +1,5 @@
 #!name=轻量去广告
-#!desc=v20261204-1057 · 通用SDK+HTTPDNS+腾讯视频+爱奇艺+亲宝宝
+#!desc=v20261207-1400 · 通用SDK+HTTPDNS+腾讯视频+爱奇艺+亲宝宝
 #!raw-url=https://raw.githubusercontent.com/avk458/shadowrocket-config/main/adblock-lite.srmodule
 
 [Rule]
@@ -30,9 +30,10 @@ DOMAIN,httpdns.music.163.com,REJECT
 DOMAIN,httpdns.n.netease.com,REJECT
 DOMAIN,dns.jd.com,REJECT
 IP-CIDR,101.124.19.122/32,REJECT,no-resolve
-# 爱奇艺 HTTPDNS
+# 爱奇艺 / B站 HTTPDNS
 DOMAIN,dns.iqiyi.com,REJECT
 DOMAIN,doh.iqiyi.com,REJECT
+DOMAIN,httpdns.bilivideo.com,REJECT
 DOMAIN,dns.qiyipic.iqiyi.com,REJECT
 IP-CIDR,101.227.97.240/32,REJECT,no-resolve
 IP-CIDR,101.227.200.11/32,REJECT,no-resolve
