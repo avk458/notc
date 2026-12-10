@@ -24,12 +24,8 @@ https://raw.githubusercontent.com/avk458/shadowrocket-config/main/adblock-lite.s
 
 ## Key Optimizations (`default-dns-protected.conf`)
 
-- **Proxy Groups (`[Proxy Group]`)**:
-  - `US-DMIT` (`fallback`): Matches `DMIT-US` nodes; prefers Hysteria2 on mobile and falls back to VLESS+Vision TCP automatically without changing the US exit IP.
-  - `JP` (`url-test`): Matches `JP-` nodes; selects the lowest-latency Japan node (`tolerance=80`).
-  - `Proxy` (`select`): Default general proxy group (`JP`, `US-DMIT`, `PROXY`).
-  - `Claude` (`select`): Strictly pinned to `US-DMIT` or `REJECT` (never `DIRECT` or JP); includes Claude domains and IP CIDRs.
-  - `AI` (`select`): Routes OpenAI/ChatGPT, Gemini, Grok, Copilot, and Apple Intelligence relay (`US-DMIT`, `JP`, `Proxy`), placed ahead of `DOMAIN-KEYWORD,google`.
+- **Claude Proxy Group (`[Proxy Group]`)**:
+  - `Claude` (`select`): Matches `DMIT-US` Hysteria2 nodes via `policy-regex-filter=(?i)DMIT-US.*(hy2|hysteria)` so Claude traffic stays locked to DMIT-US Hy2 while all other proxy traffic uses the global `PROXY` selection.
 - **Block HTTP/3 (QUIC / UDP:443)**: Enables `AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP` so iOS apps (X/Twitter, Reddit, YouTube, Instagram, etc.) immediately fall back to TCP/HTTP2 instead of stalling on QUIC-over-TCP over VLESS + Reality + Vision.
 - **Resilient Anti-Leak DNS**:
   - Sets `dns-fallback = true` so `fallback-dns-server` (`dns.google`) works when primary DoH (`cloudflare-dns.com`) resets on mobile IP changes.
