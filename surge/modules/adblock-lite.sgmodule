@@ -209,6 +209,7 @@ DOMAIN-SUFFIX,ulogs.umeng.com,REJECT
 DOMAIN-SUFFIX,uop.umeng.com,REJECT
 DOMAIN-SUFFIX,plbslog.umeng.com,REJECT
 DOMAIN-SUFFIX,errlog.umeng.com,REJECT
+DOMAIN-SUFFIX,cnlogs.umeng.com,REJECT
 
 # 京东纯广告域名
 DOMAIN-SUFFIX,jzt.jd.com,REJECT
