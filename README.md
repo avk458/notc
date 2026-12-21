@@ -24,9 +24,8 @@
 
 | 模块 | 说明 | Raw URL |
 | --- | --- | --- |
-| 轻量去广告（自用） | 纯域名 + HTTPDNS + 亲宝宝去广告，无 JS，极低内存开销 | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/adblock-lite.sgmodule` |
+| 轻量去广告（整合版） | 521 条去重规则（通用SDK+HTTPDNS+腾讯视频+爱奇艺+合并自 FuckADS）+ 亲宝宝/拼多多广告拦截，无 JS | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/adblock-lite.sgmodule` |
 | HTTPDNS 拦截 | 精准拦截列明的 HTTPDNS 服务与 IP 解析路径，保留普通 IP 访问 | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/HTTPDNS.sgmodule` |
-| FuckADS | 通用广告拦截规则与 Map Local（注意：勿与大量重叠模块无脑叠加） | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/FuckADS.sgmodule` |
 | 淘宝去广告 | 过滤淘宝开屏广告 | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/Taobao.sgmodule` |
 | 京东去广告 | 过滤开屏配置和推广楼层 | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/JD.sgmodule` |
 | 拼多多去广告 | 移除开屏及取件页推广 | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/Pinduoduo.sgmodule` |
@@ -40,7 +39,7 @@
 | Telegram 重定向 | 将 `t.me` / `telegram.me` 链接跳转至指定客户端（默认 `tg`） | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/Telegram302.sgmodule` |
 | URL 重定向 | `g.cn` / `google.cn` / `google.com.hk` 重定向至 `google.com` | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/UrlRedirect.sgmodule` |
 
-> 提示：`adblock-lite.sgmodule` 仅解密 `api.qbb6.com` 一个域名；如需省内存且不折腾 MITM，仅开启它即可。`Spotify` / `YouTube Music` / 各国内 App 去广告模块按需开启，避免重复叠加同类模块。
+> 提示：`adblock-lite.sgmodule` 已整合 `FuckADS.sgmodule`（剔除了 `umeng.com` 通配拦截及极光/个推/MobTech 等可能影响推送和一键登录的规则），仅解密 `api.qbb6.com` 与 3 个拼多多纯广告域名，无 JS 脚本。`Spotify` / `YouTube Music` / 各国内 App 去广告模块按需开启。
 
 ## 分流规则集 (`rules/`)
 
