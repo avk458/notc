@@ -1,0 +1,354 @@
+#!name=轻量去广告
+#!desc=2026-12-21 · 轻量去广告（通用SDK+HTTPDNS+腾讯视频+爱奇艺+亲宝宝，低内存）
+#!category=去广告
+#!url=https://raw.githubusercontent.com/avk458/notc/main/surge/modules/adblock-lite.sgmodule
+
+[Rule]
+# ==========================================
+# 0. 防绕过：拦截常见商业 HTTPDNS（防止 App 绕过域名规则直连广告 IP）
+# ==========================================
+# 腾讯云 HTTPDNS（仅拦截 HTTPDNS 专用 IP，不拦截 119.29.29.29 公共 DNS）
+IP-CIDR,119.29.29.98/32,REJECT,no-resolve
+IP-CIDR,119.29.29.99/32,REJECT,no-resolve
+IP-CIDR,182.254.116.116/32,REJECT,no-resolve
+# 阿里云 HTTPDNS
+DOMAIN,httpdns.alicdn.com,REJECT
+DOMAIN,httpdns-api.aliyuncs.com,REJECT
+DOMAIN,httpdns-sc.aliyuncs.com,REJECT
+IP-CIDR,203.107.1.0/24,REJECT,no-resolve
+# 字节跳动 / 穿山甲 HTTPDNS
+DOMAIN,httpdns.volcengineapi.com,REJECT
+DOMAIN,dig.bdurl.net,REJECT
+DOMAIN,dig.zjurl.cn,REJECT
+# 百度 / 快手 / 美团 / 网易 / 京东 HTTPDNS
+DOMAIN,httpdns.baidu.com,REJECT
+DOMAIN,httpsdns.baidu.com,REJECT
+DOMAIN,httpdns.baidubce.com,REJECT
+DOMAIN,kuaishou.httpdns.pro,REJECT
+DOMAIN,httpdns.kwd.inkuai.com,REJECT
+DOMAIN,httpdns.meituan.com,REJECT
+DOMAIN,httpdns.music.163.com,REJECT
+DOMAIN,httpdns.n.netease.com,REJECT
+DOMAIN,dns.jd.com,REJECT
+IP-CIDR,101.124.19.122/32,REJECT,no-resolve
+# 爱奇艺 / B站 HTTPDNS
+DOMAIN,dns.iqiyi.com,REJECT
+DOMAIN,doh.iqiyi.com,REJECT
+DOMAIN,httpdns.bilivideo.com,REJECT
+DOMAIN,dns.qiyipic.iqiyi.com,REJECT
+IP-CIDR,101.227.97.240/32,REJECT,no-resolve
+IP-CIDR,101.227.200.11/32,REJECT,no-resolve
+IP-CIDR,101.227.200.28/32,REJECT,no-resolve
+IP-CIDR,124.192.153.42/32,REJECT,no-resolve
+IP-CIDR,203.107.63.154/32,REJECT,no-resolve
+
+# ==========================================
+# 1. 字节跳动 / 穿山甲 (Pangle / CSJ)
+# ==========================================
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangle-global.com,REJECT
+DOMAIN,pangolin.snssdk.com,REJECT
+DOMAIN-KEYWORD,api-access.pangolin-sdk-toutiao,REJECT
+DOMAIN-KEYWORD,log-api.pangolin-sdk-toutiao,REJECT
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
+DOMAIN-KEYWORD,-ad.byteoversea.com,REJECT
+DOMAIN-KEYWORD,asiad.byteactivity,REJECT
+DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
+DOMAIN-SUFFIX,applog.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads3-normal-hl.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads5-normal-hl.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads3-normal-lq.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads5-normal-lq.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads3-normal-lf.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads5-normal-lf.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+DOMAIN-SUFFIX,dsp.toutiao.com,REJECT
+DOMAIN-SUFFIX,dm.toutiao.com,REJECT
+DOMAIN-SUFFIX,dm.bytedance.com,REJECT
+DOMAIN-SUFFIX,dm.pstatp.com,REJECT
+DOMAIN-SUFFIX,extlog.snssdk.com,REJECT
+DOMAIN-SUFFIX,xlog.snssdk.com,REJECT
+DOMAIN-SUFFIX,xlog-va.byteoversea.com,REJECT
+DOMAIN-SUFFIX,toblog.ctobsnssdk.com,REJECT
+DOMAIN-SUFFIX,tobapplog.ctobsnssdk.com,REJECT
+
+# ==========================================
+# 2. 腾讯广点通 / 优量汇 / 腾讯视频开屏 (GDT / AMS / Tencent Video)
+# ==========================================
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+DOMAIN-SUFFIX,ugd.gtimg.com,REJECT
+DOMAIN-SUFFIX,l.qq.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN-KEYWORD,adsmind,REJECT
+DOMAIN,vmind.qqvideo.tc.qq.com,REJECT
+DOMAIN,adss.video.qq.com,REJECT
+DOMAIN,mcgi.v.qq.com,REJECT
+DOMAIN,vmat.gtimg.com,REJECT
+DOMAIN,info4.video.qq.com,REJECT
+DOMAIN,info6.video.qq.com,REJECT
+DOMAIN,sdkconfig.video.qq.com,REJECT
+DOMAIN-SUFFIX,trace.video.qq.com,REJECT
+DOMAIN,h.trace.qq.com,REJECT
+DOMAIN,rmonitor.qq.com,REJECT
+DOMAIN,vi.bls.mdt.qq.com,REJECT
+DOMAIN,x.research.qq.com,REJECT
+DOMAIN,hc.tdm.qq.com,REJECT
+DOMAIN,receiver.tdm.qq.com,REJECT
+DOMAIN,btrace.qq.com,REJECT
+DOMAIN,btrace.video.qq.com,REJECT
+DOMAIN,dp3.qq.com,REJECT
+DOMAIN,mtrace.qq.com,REJECT
+DOMAIN,omgmta.qq.com,REJECT
+DOMAIN,omgmta1.qq.com,REJECT
+DOMAIN,otheve.beacon.qq.com,REJECT
+DOMAIN,tpstelemetry.tencent.com,REJECT
+DOMAIN,tmead.y.qq.com,REJECT
+DOMAIN,tmeadbak.y.qq.com,REJECT
+DOMAIN,tmeadcomm.y.qq.com,REJECT
+DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
+DOMAIN-SUFFIX,pgdt.gtimg.com,REJECT
+DOMAIN-SUFFIX,ad.qq.com,REJECT
+DOMAIN-SUFFIX,adsclick.qq.com,REJECT
+DOMAIN-SUFFIX,adsfile.qq.com,REJECT
+DOMAIN-SUFFIX,adsgroup.qq.com,REJECT
+DOMAIN-SUFFIX,adsview.qq.com,REJECT
+DOMAIN-SUFFIX,adsview2.qq.com,REJECT
+DOMAIN-SUFFIX,adping.qq.com,REJECT
+DOMAIN-SUFFIX,adpm.app.qq.com,REJECT
+DOMAIN-SUFFIX,adver.qq.com,REJECT
+DOMAIN-SUFFIX,adv.app.qq.com,REJECT
+DOMAIN-SUFFIX,adsolution.imtt.qq.com,REJECT
+DOMAIN-SUFFIX,splashqqlive.gtimg.com,REJECT
+DOMAIN-SUFFIX,wa.gtimg.com,REJECT
+DOMAIN-SUFFIX,wb.gtimg.com,REJECT
+DOMAIN-SUFFIX,beacon.gtimg.com,REJECT
+DOMAIN-SUFFIX,aeventlog.beacon.qq.com,REJECT
+DOMAIN-SUFFIX,astrategy.beacon.qq.com,REJECT
+DOMAIN-SUFFIX,oth.eve.mdt.qq.com,REJECT
+DOMAIN-SUFFIX,oth.str.mdt.qq.com,REJECT
+DOMAIN-SUFFIX,klevin.qq.com,REJECT
+
+# ==========================================
+# 3. 百度联盟 / 百青藤 (Baidu MobAds)
+# ==========================================
+DOMAIN-SUFFIX,mobads.baidu.com,REJECT
+DOMAIN-SUFFIX,mobads-logs.baidu.com,REJECT
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
+DOMAIN-SUFFIX,cpro.baidu.com,REJECT
+DOMAIN-SUFFIX,cpro2.baidu.com,REJECT
+DOMAIN-SUFFIX,pos.baidu.com,REJECT
+DOMAIN-SUFFIX,afd.baidu.com,REJECT
+DOMAIN-SUFFIX,als.baidu.com,REJECT
+DOMAIN-SUFFIX,duclick.baidu.com,REJECT
+DOMAIN-SUFFIX,nsclick.baidu.com,REJECT
+DOMAIN-SUFFIX,nadvideo2.baidu.com,REJECT
+DOMAIN-SUFFIX,eclick.baidu.com,REJECT
+DOMAIN-SUFFIX,cbjs.baidu.com,REJECT
+DOMAIN-SUFFIX,adscdn.baidu.com,REJECT
+DOMAIN-SUFFIX,hm.baidu.com,REJECT
+DOMAIN-SUFFIX,hmma.baidu.com,REJECT
+
+# ==========================================
+# 4. 快手联盟 (Kuaishou Ads)
+# ==========================================
+DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
+DOMAIN-SUFFIX,open.e.kuaishou.cn,REJECT
+DOMAIN-SUFFIX,e.kuaishou.com,REJECT
+DOMAIN-SUFFIX,adukwai.com,REJECT
+DOMAIN-SUFFIX,js-ad.a.yximgs.com,REJECT
+DOMAIN-SUFFIX,tx-ad.a.yximgs.com,REJECT
+DOMAIN-SUFFIX,ali-ad.a.yximgs.com,REJECT
+
+# ==========================================
+# 5. 阿里妈妈 / 淘宝广告 (Alimama / Tanx)
+# ==========================================
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN-SUFFIX,alimama.com,REJECT
+DOMAIN-SUFFIX,atanx.alicdn.com,REJECT
+DOMAIN-SUFFIX,adash.man.aliyuncs.com,REJECT
+DOMAIN-SUFFIX,adashx.m.taobao.com,REJECT
+DOMAIN-SUFFIX,adashxgc.ut.taobao.com,REJECT
+DOMAIN-SUFFIX,adashbc.ut.taobao.com,REJECT
+DOMAIN-SUFFIX,h-adashx.ut.taobao.com,REJECT
+DOMAIN-SUFFIX,m-adash.m.taobao.com,REJECT
+DOMAIN-SUFFIX,tunion-api.m.taobao.com,REJECT
+DOMAIN-SUFFIX,tunionsdk.m.taobao.com,REJECT
+
+# ==========================================
+# 6. 其他国内聚合广告 SDK 与常用 App 纯广告域名
+# ==========================================
+# Sigmob / TopOn / Mintegral / 倍孜等聚合广告 SDK
+DOMAIN-SUFFIX,sigmob.cn,REJECT
+DOMAIN-SUFFIX,anythinktech.com,REJECT
+DOMAIN-SUFFIX,toponad.com,REJECT
+DOMAIN-SUFFIX,rayjump.com,REJECT
+DOMAIN-SUFFIX,mbridge.com,REJECT
+DOMAIN-SUFFIX,mintegral.com,REJECT
+DOMAIN-SUFFIX,beizi.biz,REJECT
+DOMAIN-SUFFIX,admobile.top,REJECT
+DOMAIN-SUFFIX,adwangmai.com,REJECT
+DOMAIN-SUFFIX,bayescom.cn,REJECT
+DOMAIN-SUFFIX,ubixioe.com,REJECT
+
+# 第三方广告监测与归因
+DOMAIN-SUFFIX,miaozhen.com,REJECT
+DOMAIN-SUFFIX,admaster.com.cn,REJECT
+DOMAIN-SUFFIX,talkingdata.com,REJECT
+DOMAIN-SUFFIX,talkingdata.net,REJECT
+DOMAIN-SUFFIX,growingio.com,REJECT
+DOMAIN-SUFFIX,cnzz.com,REJECT
+DOMAIN-SUFFIX,alog.umeng.com,REJECT
+DOMAIN-SUFFIX,alogs.umeng.com,REJECT
+DOMAIN-SUFFIX,ulogs.umeng.com,REJECT
+DOMAIN-SUFFIX,uop.umeng.com,REJECT
+DOMAIN-SUFFIX,plbslog.umeng.com,REJECT
+DOMAIN-SUFFIX,errlog.umeng.com,REJECT
+
+# 京东纯广告域名
+DOMAIN-SUFFIX,jzt.jd.com,REJECT
+DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT
+DOMAIN-SUFFIX,kepler.jd.com,REJECT
+DOMAIN-SUFFIX,keplerapi.jd.com,REJECT
+DOMAIN-SUFFIX,ad.3.cn,REJECT
+DOMAIN-SUFFIX,jddebug.com,REJECT
+
+# 小红书纯广告域名
+DOMAIN,ads-img-qc.xhscdn.com,REJECT
+DOMAIN,ads-img-al.xhscdn.com,REJECT
+DOMAIN,ads-video-al.xhscdn.com,REJECT
+DOMAIN,ads-video-qc.xhscdn.com,REJECT
+DOMAIN,t-ads.xiaohongshu.com,REJECT
+
+# 美团纯广告与埋点域名
+DOMAIN-SUFFIX,mads.meituan.com,REJECT
+DOMAIN-SUFFIX,ad.e.waimai.sankuai.com,REJECT
+DOMAIN-SUFFIX,report.meituan.com,REJECT
+DOMAIN-SUFFIX,analytics.meituan.net,REJECT
+DOMAIN-SUFFIX,dreport.meituan.net,REJECT
+DOMAIN-SUFFIX,wmlog.meituan.com,REJECT
+
+# 高德纯广告与日志域名（不拦截定位与初始化接口）
+DOMAIN-SUFFIX,optimus-ads.amap.com,REJECT
+DOMAIN,optimus-ads.amap.com.w.alikunlun.com,REJECT
+DOMAIN-SUFFIX,logs.amap.com,REJECT
+DOMAIN-SUFFIX,dualstack-logs.amap.com,REJECT
+
+# 知乎纯广告域名
+DOMAIN,appcloud.zhihu.com,REJECT
+DOMAIN,appcloud2.in.zhihu.com,REJECT
+DOMAIN,sugar.zhihu.com,REJECT
+DOMAIN,crash2.zhihu.com,REJECT
+
+# 亲宝宝日志上报域名
+DOMAIN-SUFFIX,apilog.qbb6.com,REJECT
+
+# 爱奇艺开屏 / 广告 / 埋点（纯域名拦截，不拦截视频播放、登录与常规 API）
+DOMAIN-SUFFIX,cupid.iqiyi.com,REJECT
+DOMAIN-SUFFIX,cupid.qiyi.com,REJECT
+DOMAIN-SUFFIX,cupid.ptqy.gitv.tv,REJECT
+DOMAIN-SUFFIX,ad.m.iqiyi.com,REJECT
+DOMAIN-SUFFIX,afp.iqiyi.com,REJECT
+DOMAIN-SUFFIX,afp.qiyi.com,REJECT
+DOMAIN-SUFFIX,ckm.iqiyi.com,REJECT
+DOMAIN-SUFFIX,c.uaa.iqiyi.com,REJECT
+DOMAIN-SUFFIX,policy.video.iqiyi.com,REJECT
+DOMAIN-SUFFIX,ifacelog.iqiyi.com,REJECT
+DOMAIN-SUFFIX,mbdlog.iqiyi.com,REJECT
+DOMAIN-SUFFIX,msg.iqiyi.com,REJECT
+DOMAIN-SUFFIX,msg.video.qiyi.com,REJECT
+DOMAIN-SUFFIX,msg2.video.qiyi.com,REJECT
+DOMAIN-SUFFIX,msg.71.am,REJECT
+DOMAIN,msga.71.am,REJECT
+DOMAIN-SUFFIX,msg.qy.net,REJECT
+DOMAIN,msgv6.qy.net,REJECT
+DOMAIN-SUFFIX,msg-intl.qy.net,REJECT
+DOMAIN-SUFFIX,nl.rcd.iqiyi.com,REJECT
+DOMAIN-SUFFIX,nl.notice.iqiyi.com,REJECT
+DOMAIN-SUFFIX,notice.iqiyi.com,REJECT
+DOMAIN-SUFFIX,cloudpush.iqiyi.com,REJECT
+DOMAIN-SUFFIX,tracker.sns.iqiyi.com,REJECT
+DOMAIN-SUFFIX,static-s.iqiyi.com,REJECT
+DOMAIN-SUFFIX,static.g.iqiyi.com,REJECT
+DOMAIN-SUFFIX,static.g.ppstream.com,REJECT
+DOMAIN-SUFFIX,game.iqiyi.com,REJECT
+DOMAIN-SUFFIX,gamecenter.iqiyi.com,REJECT
+DOMAIN-SUFFIX,game.pps.tv,REJECT
+DOMAIN-SUFFIX,tpa-hcdn.iqiyi.com,REJECT
+DOMAIN-SUFFIX,uestat.video.qiyi.com,REJECT
+DOMAIN-SUFFIX,ndct-data.video.qiyi.com,REJECT
+DOMAIN,cm.passport.iqiyi.com,REJECT
+DOMAIN,cr-status.iqiyi.com,REJECT
+DOMAIN,iqiyim.adtrack.enlightent.cn,REJECT
+DOMAIN,paopao-monitor.iqiyi.com,REJECT
+DOMAIN,api.ts.feedback.71.am,REJECT
+DOMAIN,api.ts.feedback.qy.net,REJECT
+DOMAIN,baiducdncmn.inter.71edge.com,REJECT
+DOMAIN,baiducdncmn3.inter.71edge.com,REJECT
+DOMAIN,bdcdncnc.inter.71edge.com,REJECT
+
+# ==========================================
+# 7. 海外主流广告 SDK (Google / X / 聚合广告)
+# ==========================================
+# Google Ads / AdMob / App Analytics
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
+DOMAIN-SUFFIX,adservice.google.com,REJECT
+DOMAIN-SUFFIX,admob.com,REJECT
+DOMAIN-SUFFIX,app-measurement.com,REJECT
+DOMAIN-SUFFIX,app-analytics-services.com,REJECT
+DOMAIN-SUFFIX,app-ads-services.com,REJECT
+
+# 注：不拦截 Apple iAd / metrics.icloud.com 等系统遥测域名，避免 App Store 唤起确认重试变慢
+
+# X (Twitter) 纯广告与埋点（绝不做 MITM，不影响正常刷推）
+DOMAIN-SUFFIX,ads-api.x.com,REJECT
+DOMAIN-SUFFIX,ads-api.twitter.com,REJECT
+DOMAIN-SUFFIX,ads-twitter.com,REJECT
+DOMAIN-SUFFIX,ads.x.com,REJECT
+DOMAIN-SUFFIX,ads.twitter.com,REJECT
+DOMAIN-SUFFIX,analytics.twitter.com,REJECT
+DOMAIN-SUFFIX,analytics.x.com,REJECT
+DOMAIN-SUFFIX,scribe.twitter.com,REJECT
+
+# 其他海外移动广告与归因网络
+DOMAIN-SUFFIX,applovin.com,REJECT
+DOMAIN-SUFFIX,applvn.com,REJECT
+DOMAIN-SUFFIX,unityads.unity3d.com,REJECT
+DOMAIN-SUFFIX,vungle.com,REJECT
+DOMAIN-SUFFIX,ironsrc.com,REJECT
+DOMAIN-SUFFIX,supersonicads.com,REJECT
+DOMAIN-SUFFIX,inmobi.com,REJECT
+DOMAIN-SUFFIX,inmobicdn.net,REJECT
+DOMAIN-SUFFIX,chartboost.com,REJECT
+DOMAIN-SUFFIX,adcolony.com,REJECT
+DOMAIN-SUFFIX,mopub.com,REJECT
+DOMAIN-SUFFIX,criteo.com,REJECT
+DOMAIN-SUFFIX,criteo.net,REJECT
+DOMAIN-SUFFIX,outbrain.com,REJECT
+DOMAIN-SUFFIX,taboola.com,REJECT
+DOMAIN-SUFFIX,appsflyer.com,REJECT
+DOMAIN-SUFFIX,appsflyersdk.com,REJECT
+DOMAIN-SUFFIX,adjust.com,REJECT
+DOMAIN-SUFFIX,adjust.io,REJECT
+DOMAIN-SUFFIX,kochava.com,REJECT
+DOMAIN-SUFFIX,pubmatic.com,REJECT
+DOMAIN-SUFFIX,openx.net,REJECT
+DOMAIN-SUFFIX,rubiconproject.com,REJECT
+DOMAIN-SUFFIX,casalemedia.com,REJECT
+DOMAIN-SUFFIX,smartadserver.com,REJECT
+DOMAIN-SUFFIX,mgid.com,REJECT
+
+[URL Rewrite]
+# 亲宝宝自研广告接口（开屏/信息流/弹窗）
+^https?:\/\/api\.qbb6\.com\/ad\/ - reject
+
+[MITM]
+hostname = %APPEND% api.qbb6.com

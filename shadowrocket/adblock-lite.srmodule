@@ -1,6 +1,6 @@
 #!name=轻量去广告
 #!desc=v20261210-1857 · 通用SDK+HTTPDNS+腾讯视频+爱奇艺+亲宝宝
-#!raw-url=https://raw.githubusercontent.com/avk458/shadowrocket-config/main/adblock-lite.srmodule
+#!raw-url=https://raw.githubusercontent.com/avk458/notc/main/shadowrocket/adblock-lite.srmodule
 
 [Rule]
 # ==========================================
