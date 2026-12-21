@@ -4,8 +4,10 @@
 #!url=https://raw.githubusercontent.com/avk458/notc/main/surge/modules/adblock-lite.sgmodule
 
 [Rule]
+# 确保亲宝宝广告接口回落 TCP/H2 以配合 MITM 重写
+AND,((DOMAIN,api.qbb6.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
 # 防误杀放行（字节跳动 TNC 域名）
-AND,((DOMAIN-KEYWORD,tnc),(OR,((DOMAIN-SUFFIX,capcutapi.com),(DOMAIN-SUFFIX,zijieapi.com),(DOMAIN-SUFFIX,isnssdk.com),(DOMAIN-SUFFIX,toutiaoapi.com),(DOMAIN-SUFFIX,bytedance.com),(DOMAIN-SUFFIX,snssdk.com),(DOMAIN-SUFFIX,sgsnssdk.com)))),DIRECT
+AND,((DOMAIN-KEYWORD,tnc),(OR,((DOMAIN-SUFFIX,zijieapi.com),(DOMAIN-SUFFIX,toutiaoapi.com),(DOMAIN-SUFFIX,bytedance.com),(DOMAIN-SUFFIX,snssdk.com)))),DIRECT
 
 # ==========================================
 # 0. 防绕过：拦截常见商业 HTTPDNS（防止 App 绕过域名规则直连广告 IP）
@@ -55,9 +57,6 @@ DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangle-global.com,REJECT
 DOMAIN,pangolin.snssdk.com,REJECT
-DOMAIN-KEYWORD,api-access.pangolin-sdk-toutiao,REJECT
-DOMAIN-KEYWORD,log-api.pangolin-sdk-toutiao,REJECT
-DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
 DOMAIN-KEYWORD,-ad.byteoversea.com,REJECT
 DOMAIN-KEYWORD,asiad.byteactivity,REJECT
 DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
@@ -68,7 +67,6 @@ DOMAIN-SUFFIX,ads3-normal-lq.zijieapi.com,REJECT
 DOMAIN-SUFFIX,ads5-normal-lq.zijieapi.com,REJECT
 DOMAIN-SUFFIX,ads3-normal-lf.zijieapi.com,REJECT
 DOMAIN-SUFFIX,ads5-normal-lf.zijieapi.com,REJECT
-DOMAIN-SUFFIX,ad.toutiao.com,REJECT
 DOMAIN-SUFFIX,dsp.toutiao.com,REJECT
 DOMAIN-SUFFIX,dm.toutiao.com,REJECT
 DOMAIN-SUFFIX,dm.bytedance.com,REJECT
@@ -116,8 +114,6 @@ DOMAIN,tmeadbak.y.qq.com,REJECT
 DOMAIN,tmeadcomm.y.qq.com,REJECT
 DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
 DOMAIN-SUFFIX,pgdt.gtimg.com,REJECT
-DOMAIN-SUFFIX,ad.qq.com,REJECT
-DOMAIN-SUFFIX,adsclick.qq.com,REJECT
 DOMAIN-SUFFIX,adsfile.qq.com,REJECT
 DOMAIN-SUFFIX,adsgroup.qq.com,REJECT
 DOMAIN-SUFFIX,adsview.qq.com,REJECT
@@ -360,7 +356,6 @@ AND,((DOMAIN-KEYWORD,adash),(DOMAIN-SUFFIX,ut.taobao.com)),REJECT
 IP-CIDR,47.110.187.87/32,REJECT,no-resolve
 # 补充广告 / 追踪域名
 DOMAIN,acjs.aliyun.com,REJECT
-DOMAIN,acs4baichuan.m.taobao.com,REJECT
 DOMAIN,ad-evods.tianya.tv,REJECT
 DOMAIN,ad.aggrxinc.com,REJECT
 DOMAIN,ad.shunchangzhixing.com,REJECT
@@ -372,9 +367,7 @@ DOMAIN,al-log.d.meituan.net,REJECT
 DOMAIN,api.sm.cn,REJECT
 DOMAIN,applog.uc.cn,REJECT
 DOMAIN,arms-retcode.aliyuncs.com,REJECT
-DOMAIN,atoken.m.taobao.com,REJECT
 DOMAIN,babel-statistics-android.d.meituan.net,REJECT
-DOMAIN,baichuan-sdk.alicdn.com,REJECT
 DOMAIN,beacon-api.aliyuncs.com,REJECT
 DOMAIN,bgg.baidu.com,REJECT
 DOMAIN,c.sm.cn,REJECT
@@ -409,7 +402,6 @@ DOMAIN,mercury-gateway.ixiaochuan.cn,REJECT
 DOMAIN,metrics-picture.d.meituan.net,REJECT
 DOMAIN,miao.baidu.com,REJECT
 DOMAIN,miniapp-ad.cdn.bcebos.com,REJECT
-DOMAIN,nbsdk-baichuan.alicdn.com,REJECT
 DOMAIN,nex.163.com,REJECT
 DOMAIN,partner.uc.cn,REJECT
 DOMAIN,pro.bugly.qq.com,REJECT
@@ -587,18 +579,17 @@ DOMAIN-SUFFIX,yfanads.com,REJECT
 DOMAIN-SUFFIX,yiweiads.com,REJECT
 # 补充广告关键词
 DOMAIN-KEYWORD,adstrategy,REJECT
-DOMAIN-KEYWORD,pangolin,REJECT
+DOMAIN-KEYWORD,pangolin-sdk,REJECT
 DOMAIN-KEYWORD,pglstatp,REJECT
 DOMAIN-KEYWORD,panplayable-toutiao,REJECT
-DOMAIN-KEYWORD,iflyad.bj.openstorage.cn,REJECT
-DOMAIN-KEYWORD,bjimp.voiceads.cn,REJECT
+DOMAIN-SUFFIX,iflyad.bj.openstorage.cn,REJECT
+DOMAIN-SUFFIX,bjimp.voiceads.cn,REJECT
 DOMAIN-KEYWORD,trace.qq.com,REJECT
-DOMAIN-KEYWORD,trace.video.qq.com,REJECT
-DOMAIN-KEYWORD,ad.hunyuan.tencent.com,REJECT
+DOMAIN-SUFFIX,ad.hunyuan.tencent.com,REJECT
 
 [URL Rewrite]
 # 亲宝宝自研广告接口（开屏/信息流/弹窗）
-^https?:\/\/api\.qbb6\.com\/ad\/ - reject
+^https?:\/\/api\.qbb6\.com\/ad\/ _ reject
 
 [Map Local]
 # 拼多多广告素材与营销接口（合并自 FuckADS）

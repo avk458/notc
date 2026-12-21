@@ -24,7 +24,7 @@
 
 | 模块 | 说明 | Raw URL |
 | --- | --- | --- |
-| 轻量去广告（整合版） | 521 条去重规则（通用SDK+HTTPDNS+腾讯视频+爱奇艺+合并自 FuckADS）+ 亲宝宝/拼多多广告拦截，无 JS | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/adblock-lite.sgmodule` |
+| 轻量去广告（整合版） | 511 条去重规则（通用SDK+HTTPDNS+腾讯视频+爱奇艺+合并自 FuckADS）+ 亲宝宝/拼多多广告拦截，无 JS | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/adblock-lite.sgmodule` |
 | HTTPDNS 拦截 | 精准拦截列明的 HTTPDNS 服务与 IP 解析路径，保留普通 IP 访问 | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/HTTPDNS.sgmodule` |
 | 淘宝去广告 | 过滤淘宝开屏广告 | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/Taobao.sgmodule` |
 | 京东去广告 | 过滤开屏配置和推广楼层 | `https://raw.githubusercontent.com/avk458/notc/main/surge/modules/JD.sgmodule` |
