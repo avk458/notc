@@ -160,7 +160,7 @@ DOMAIN-SUFFIX,hmma.baidu.com,REJECT
 DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
 DOMAIN-SUFFIX,open.e.kuaishou.cn,REJECT
 DOMAIN-SUFFIX,e.kuaishou.com,REJECT
-DOMAIN-SUFFIX,adukwai.com,REJECT
+DOMAIN-SUFFIX,adukwai.com,REJECT-DROP
 DOMAIN-SUFFIX,js-ad.a.yximgs.com,REJECT
 DOMAIN-SUFFIX,tx-ad.a.yximgs.com,REJECT
 DOMAIN-SUFFIX,ali-ad.a.yximgs.com,REJECT
@@ -437,7 +437,7 @@ DOMAIN-SUFFIX,adfunlink.com,REJECT
 DOMAIN-SUFFIX,adhub.com.cn,REJECT
 DOMAIN-SUFFIX,adintl.cn,REJECT
 DOMAIN-SUFFIX,adjust.net.in,REJECT
-DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT-DROP
 DOMAIN-SUFFIX,admobile.mobi,REJECT
 DOMAIN-SUFFIX,admobile.net.cn,REJECT
 DOMAIN-SUFFIX,admobile.vip,REJECT
